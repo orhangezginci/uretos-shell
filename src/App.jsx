@@ -10,7 +10,7 @@ import { MODULES } from './modules.js'
 import { MACHINES } from './machines.js'
 import MachineContent from './MachineContent.jsx'
 
-function App() {
+function App({ user, onLogout }) {
   const [openModules, setOpenModules] = useState([])
   const [poppedOutItems, setPoppedOutItems] = useState([]) // [{ id, label, content, screenId }]
   const [loadWarning, setLoadWarning] = useState(null)
@@ -130,6 +130,8 @@ function App() {
         onDropOnScreen={handleDropOnScreen}
         onSaveLayout={handleSaveLayout}
         onLoadLayout={handleLoadLayout}
+        user={user}
+        onLogout={onLogout}
       />
       {loadWarning && (
         <div className="load-warning">

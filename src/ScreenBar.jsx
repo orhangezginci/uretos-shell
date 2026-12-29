@@ -9,6 +9,8 @@ function ScreenBar({
   onDropOnScreen,
   onSaveLayout,
   onLoadLayout,
+  user,
+  onLogout,
 }) {
   const handleDragOver = (e) => {
     e.preventDefault()
@@ -68,6 +70,11 @@ function ScreenBar({
       </button>
       <button className="screenbar-layout-btn" onClick={onLoadLayout} title="Gespeichertes Layout laden">
         📂 Layout laden
+      </button>
+
+      <span className="screenbar-user" title={user.role === 'admin' ? 'Administrator' : 'Benutzer'}>{user.name}</span>
+      <button className="screenbar-layout-btn" onClick={onLogout}>
+        Abmelden
       </button>
     </div>
   )
