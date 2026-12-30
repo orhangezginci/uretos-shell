@@ -1,6 +1,7 @@
 import React from 'react'
 
-const SPATIAL_COCKPIT_URL = 'http://127.0.0.1:3000'
+// Gleicher Rechnername wie die Shell, sonst gilt die Anmeldung dort nicht
+const SPATIAL_COCKPIT_URL = import.meta.env.VITE_COCKPIT_URL || `http://${window.location.hostname}:3000`
 
 function CockpitContent() {
   return (
